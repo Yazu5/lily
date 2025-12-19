@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>A Christmas Lily</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* MOBILE RESET */
+  * { 
+    box-sizing: border-box; margin: 0; padding: 0; 
+    user-select: none; -webkit-user-select: none; 
+    -webkit-tap-highlight-color: transparent; 
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #050505;
+  }
+
+  body {
+    font-family: 'Roboto Slab', serif;
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; /* This keeps the password box in the center */
+    align-items: center;
+    color: white;
+    position: relative;
+    transition: background 2s ease;
+  }
+
+  .christmas-bg {
+    background: radial-gradient(circle at center, #1a472a, #3a0d0d, #050505) !important;
+  }
+
+  /* CENTERED PASSWORD BOX */
+  #passScreen {
+    position: relative;
+    z-index: 100;
+    text-align: center;
+    width: 80%;
+    max-width: 320px;
+    padding: 20px;
+    transition: opacity 0.8s ease;
+  }
+
+  #passScreen h2 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  input {
+    width: 100%;
+    padding: 18px;
+    border-radius: 50px;
+    border: 2px solid rgba(0, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    outline: none;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-appearance: none; /* Fix for iOS styling */
+  }
+
+  .btn { 
+    width: 100%;
+    padding: 16px; 
+    border-radius: 50px; 
+    border: none; 
+    background: white; 
+    color: black; 
+    font-weight: bold; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+  }
+
+  /* GREETING & LILY (SAME AS BEFORE) */
+  #greetingText {
+    position: absolute; top: 10%; width: 100%; text-align: center;
+    font-size: 24px; font-weight: 700; opacity: 0; z-index: 10;
+    animation: glowText 3s infinite;
+  }
+  @keyframes glowText { 0%, 100% { text-shadow: 0 0 10px #ff0000; } 50% { text-shadow: 0 0 20px #00ff00; } }
+
+  #lilyContainer {
+    position: absolute; bottom: -100px; left: 50%;
+    transform: translateX(-50%) scale(0.6);
+    z-index: 5; opacity: 0;
+    transition: all 2.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  /* Add the petal/lily CSS from previous response here */
+
+  #finalUI {
+    position: absolute; bottom: 15%; width: 100%; text-align: center;
+    display: none; opacity: 0; z-index: 20;
+  }
+
+  #fwCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+</style>
+</head>
+<body>
+
+  <div id="passScreen">
+    <h2>TYPE THE PASSWORD</h2>
+    <input type="text" id="passInput" placeholder="••••••••" autocomplete="off" autocapitalize="none">
+    <button class="btn" onclick="checkPassword()">Enter</button>
+    <p id="passMsg" style="margin-top:15px; font-size:12px; color: #ff4d4d;"></p>
+  </div>
+
+  <div id="greetingText">MERRY CHRISTMAS</div>
+  <canvas id="fwCanvas"></canvas>
+
+  <div id="lilyContainer">
+    </div>
+
+  <div id="finalUI">
+    <button class="btn" onclick="window.location.href='https://yazu5.github.io/zanie/'">SEE LETTER</button>
+  </div>
+
+  <script>
+    // Audio and Fireworks Logic from previous response...
+    
+    function checkPassword() {
+      const input = document.getElementById("passInput").value.trim().toUpperCase();
+      if (input === "CHRISTMAS") {
+        document.getElementById("passScreen").style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById("passScreen").style.display = "none";
+            revealExperience();
+        }, 800);
+      } else {
+        document.getElementById("passMsg").textContent = "TRY AGAIN";
+      }
+    }
+
+    function revealExperience() {
+      document.body.classList.add("christmas-bg");
+      document.getElementById("greetingText").style.opacity = "1";
+      const lily = document.getElementById("lilyContainer");
+      lily.style.opacity = "1";
+      lily.style.bottom = "20px";
+      lily.style.transform = "translateX(-50%) scale(1)";
+      
+      // Start fireworks...
+      setTimeout(() => {
+        const ui = document.getElementById("finalUI");
+        ui.style.display = "block";
+        setTimeout(() => ui.style.opacity = "1", 50);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
